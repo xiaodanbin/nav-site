@@ -8,29 +8,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>小蛋饼呀</title>
     <meta name="description" content="小蛋饼呀收集精品网络免费资源、包括网盘搜索、软件、网站和各类资源，欢迎前来探索。">
-    <meta name="theme-color" content="#1296db">
+    <meta name="theme-color" content="#4f6ef7">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📂</text></svg>">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --primary: #1296db;
-            --primary-dark: #0d7db5;
-            --bg: #f5f5f5;
+            --primary: #4f6ef7;
+            --primary-dark: #3a56d9;
+            --primary-soft: rgba(79, 110, 247, 0.09);
+            --primary-glow: rgba(79, 110, 247, 0.22);
+            --bg: #faf8f4;
             --sidebar-bg: #ffffff;
-            --card-bg: #ffffff;
-            --text: #333;
-            --text-secondary: #666;
-            --border: #e0e0e0;
-            --shadow: 0 1px 4px rgba(0,0,0,0.06);
+            --card-bg: #fffefc;
+            --card-soft: #f5f2ec;
+            --text: #232630;
+            --text-secondary: #757986;
+            --text-light: #a0a3ad;
+            --border: #ebe6dd;
+            --hover-bg: #f3efe8;
+            --tag-bg: #eef0ff;
+            --shadow: 0 1px 2px rgba(60, 48, 28, 0.03), 0 6px 20px rgba(60, 48, 28, 0.04);
+            --shadow-hover: 0 8px 28px rgba(79, 110, 247, 0.14);
+            --radius: 14px;
         }
 
         .io-black-mode {
-            --bg: #1a1a1a;
-            --sidebar-bg: #252525;
-            --card-bg: #2d2d2d;
-            --text: #e0e0e0;
-            --text-secondary: #999;
-            --border: #3a3a3a;
+            --bg: #131722;
+            --sidebar-bg: #1a1f2e;
+            --card-bg: #1e2434;
+            --card-soft: #252c40;
+            --text: #e6eaf3;
+            --text-secondary: #9aa3b8;
+            --text-light: #78829a;
+            --border: #2c3448;
+            --hover-bg: #273048;
+            --tag-bg: #2a3350;
+            --primary-soft: rgba(106, 130, 255, 0.16);
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+            --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
 
         body {
@@ -883,6 +898,283 @@
             color: white;
             border-color: var(--primary);
         }
+
+        /* ==================== 视觉深度优化（覆盖层，不动任何 JS 逻辑） ==================== */
+        body { -webkit-font-smoothing: antialiased; font-size: 14px; }
+
+        /* 侧边栏：留白 + 柔和色阶 + 圆角选中态（略收窄，给内容更多空间） */
+        .sidebar { width: 200px; border-right: 1px solid var(--border); background: var(--sidebar-bg); }
+        .main-content { margin-left: 200px; }
+        .sidebar.collapsed { width: 60px; }
+        .main-content.sidebar-collapsed { margin-left: 60px; }
+        .sidebar-logo { padding: 20px 18px; border-bottom: 1px solid var(--border); }
+        .logo-expanded img { border-radius: 8px; }
+        .sidebar-menu { padding: 12px 10px; }
+        .sidebar-item > a {
+            padding: 10px 12px;
+            margin: 2px 0;
+            border-radius: 9px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            gap: 11px;
+        }
+        .sidebar-item > a:hover { background: var(--hover-bg); color: var(--text); }
+        .sidebar-item.active > a {
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .sidebar-item i { filter: saturate(0.9); }
+        .sidebar.collapsed .sidebar-item > a { padding: 10px !important; }
+
+        /* 顶部栏：轻透毛玻璃 */
+        .page-header {
+            background: color-mix(in srgb, var(--bg) 86%, transparent);
+            backdrop-filter: saturate(180%) blur(12px);
+            -webkit-backdrop-filter: saturate(180%) blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .page-header-inner { max-width: none; height: 52px; padding: 0 24px; position: relative; }
+        .header-title { font-size: 0.95rem; }
+        /* 古诗词：顶栏正中间，可点击换一句 */
+        #poetry-display {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            max-width: min(46vw, 560px);
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+        #poetry-display:hover { opacity: 1; color: var(--primary); }
+        .user-avatar {
+            background: linear-gradient(135deg, var(--primary), #7c8cff);
+            box-shadow: 0 2px 8px var(--primary-glow);
+        }
+
+        /* 主体：放开宽度限制，紧凑 padding */
+        .main-wrapper { max-width: none; padding: 18px 24px 0; }
+
+        /* 搜索区：铺满主内容区 + 聚焦光晕，收紧上下留白 */
+        .search-wrapper { max-width: none; margin-bottom: 18px; }
+        .search-form {
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.25s, border-color 0.25s;
+        }
+        .search-form:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-soft), var(--shadow-hover);
+        }
+        .search-type-bar { padding: 10px 14px 0; gap: 6px; }
+        .search-type-pill {
+            padding: 6px 14px;
+            border-radius: 9px 9px 0 0;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+        .search-type-pill.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-color: transparent;
+        }
+        .search-row { padding: 12px 14px; }
+        .search-row input { font-size: 1rem; padding: 6px 2px; }
+        .search-row input::placeholder { color: var(--text-light); }
+        .search-row button {
+            padding: 9px 18px;
+            border-radius: 9px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px var(--primary-glow);
+        }
+        .search-row button:hover { transform: translateY(-1px); }
+        .search-engine-bar { padding: 0 14px 12px; gap: 8px; }
+        .search-engine-btn { border-radius: 8px; padding: 5px 13px; font-size: 0.78rem; }
+        .search-engine-btn.active { box-shadow: 0 2px 8px var(--primary-glow); }
+        .search-dropdown {
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: 0 14px 36px rgba(24, 39, 75, 0.16);
+        }
+        .search-dropdown-item:hover { background: var(--hover-bg); }
+        .search-dropdown-item .sdi-desc, .search-dropdown-item .sdi-cat { color: var(--text-light); }
+        .search-dropdown-item .sdi-cat { background: var(--tag-bg); }
+
+        /* 统计栏：独立 metric 卡，色阶分层 */
+        .stats-bar {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .stat-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 11px 12px;
+            border-right: 1px solid var(--border);
+        }
+        .stat-value { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+        .stat-label { font-size: 0.74rem; color: var(--text-secondary); margin-top: 2px; letter-spacing: 0.02em; }
+
+        /* 分类区块：左侧色条 + 数量徽章 */
+        .cat-section { margin-bottom: 22px; }
+        .cat-heading {
+            gap: 10px;
+            padding: 0 0 9px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .cat-heading::before {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -1px;
+            width: 34px; height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        .cat-icon { font-size: 1.15rem; }
+        .cat-name { font-size: 1rem; font-weight: 650; letter-spacing: -0.01em; }
+        .site-count {
+            margin-left: auto;
+            font-size: 0.72rem;
+            color: var(--text-light);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2px 9px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* 标签页：柔和胶囊 */
+        .tab-bar { gap: 7px; margin-bottom: 12px; }
+        .tab-pill {
+            padding: 5px 13px;
+            border-radius: 18px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-color: var(--border);
+            box-shadow: 0 1px 2px rgba(24, 39, 75, 0.03);
+        }
+        .tab-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px var(--primary-glow);
+        }
+
+        /* 网站卡片：紧凑 + 柔和描边 + hover 上浮 */
+        .tab-content-grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+        .url-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: 0 1px 2px rgba(24, 39, 75, 0.03);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .url-card:hover {
+            transform: translateY(-2px);
+            border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+            box-shadow: var(--shadow-hover);
+        }
+        .card-link { padding: 12px 10px 10px; gap: 6px; }
+        .url-img {
+            width: 36px; height: 36px;
+            border-radius: 9px;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            font-size: 1.1rem;
+            box-shadow: none;
+            overflow: hidden;
+        }
+        .url-img img { width: 100%; height: 100%; object-fit: contain; padding: 3px; border-radius: 8px; }
+        .sdi-icon img { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; }
+        .url-name { font-size: 0.83rem; font-weight: 600; }
+        .url-desc { font-size: 0.7rem; color: var(--text-light); }
+        .url-tag {
+            background: var(--tag-bg);
+            color: var(--primary);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .admin-btn.edit { background: var(--primary); border-radius: 6px; }
+        .favorite-btn { background: var(--card-soft); border: 1px solid var(--border); color: var(--text-light); border-radius: 12px; }
+        .favorite-btn:hover, .favorite-btn.active { background: #ff6b7a; border-color: #ff6b7a; color: #fff; }
+        .empty-tip { color: var(--text-light); }
+
+        /* 页脚 */
+        .footer { border-top: 1px solid var(--border); color: var(--text-light); margin-top: 40px; }
+
+        /* 模态框与表单：精致聚焦 */
+        .modal { background: rgba(16, 22, 40, 0.52); backdrop-filter: blur(3px); }
+        .modal-content {
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(16, 22, 40, 0.28);
+            padding: 26px;
+        }
+        .modal-header { padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+        .modal-header h3 { font-size: 1.12rem; font-weight: 650; }
+        .form-group label { font-size: 0.86rem; font-weight: 600; color: var(--text-secondary); }
+        .form-group input, .form-group select, .form-group textarea {
+            border-radius: 9px;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+        .btn { border-radius: 9px; font-weight: 600; transition: all 0.2s; }
+        .btn-primary { box-shadow: 0 3px 10px var(--primary-glow); }
+        .btn-primary:hover { transform: translateY(-1px); }
+
+        /* Toast */
+        .toast { border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 10px 32px rgba(16, 22, 40, 0.18); }
+
+        /* 悬浮添加按钮 */
+        .add-site-btn {
+            background: linear-gradient(135deg, var(--primary), #7c8cff);
+            box-shadow: 0 6px 20px var(--primary-glow);
+            font-weight: 300;
+        }
+        .add-site-btn:hover { box-shadow: 0 10px 28px var(--primary-glow); }
+
+        /* 主题切换 */
+        .theme-toggle { border-radius: 9px; }
+        .theme-toggle:hover { background: var(--hover-bg); }
+
+        /* 滚动条 */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text-light) 45%, transparent); border-radius: 6px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        @media (max-width: 900px) {
+            #poetry-display { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { width: 200px; }
+            .main-wrapper { padding: 14px 12px 0; }
+            .page-header-inner { padding: 0 12px; }
+            .stats-bar { gap: 8px; }
+            .stat-item { padding: 10px 6px; }
+            .stat-value { font-size: 1.2rem; }
+        }
     </style>
 </head>
 <body>
@@ -918,8 +1210,8 @@
                     </button>
                     <a href="hotnews.html" style="font-size: 0.85rem; color: var(--primary); text-decoration: none; margin-left: 8px; white-space: nowrap;">🔥 今日热榜</a>
                 </div>
+                <div id="poetry-display" onclick="fetchPoetry()" title="点击换一句"></div>
                 <div class="header-right">
-                    <div id="poetry-display" onclick="fetchPoetry()" title="点击换一句" style="font-size: 14px; color: var(--text-secondary); font-weight: bold; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;"></div>
                     <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
                         <span id="theme-icon2">🌙</span>
                     </button>
@@ -947,7 +1239,7 @@
                         <span class="search-type-pill" data-group="job">求职</span>
                     </div>
                     <div class="search-row">
-                        <input type="text" id="searchInput" placeholder="输入关键字搜索..." oninput="handleSearchInput(this.value)" onkeypress="handleSearch(event)" autocomplete="off" autofocus>
+                        <input type="text" id="searchInput" placeholder="搜索站名 / 描述，或输入关键词直达搜索引擎…" oninput="handleSearchInput(this.value)" onkeypress="handleSearch(event)" autocomplete="off" autofocus>
                         <button type="button" onclick="doSearch()">🔍</button>
                     </div>
                     <div id="searchDropdown" class="search-dropdown" style="display:none;"></div>
@@ -1061,6 +1353,7 @@
     <div class="toast" id="toast"></div>
 
     <script src="js/db.js?v=5"></script>
+    <script src="js/site-icons.js"></script>
     <script>
         // 持久化状态
         const STATE_KEY = 'nav_state';
@@ -1306,7 +1599,7 @@
                 dropdown.innerHTML = matches.map(site => {
                     const catName = catMap[site.category] || '';
                     return `<a class="search-dropdown-item" href="${site.url}" target="_blank" onclick="window.open('${site.url}','_blank');return false;">
-                        <span class="sdi-icon">${site.icon || '🔗'}</span>
+                        <span class="sdi-icon">${window.siteIconEmoji ? siteIconEmoji(site) : (site.icon || '🔗')}</span>
                         <span class="sdi-info">
                             <div class="sdi-name">${site.name}</div>
                             <div class="sdi-desc">${site.desc || ''}</div>
@@ -1684,7 +1977,7 @@
             return `
                 <div class="url-card">
                     <a href="${site.url}" target="_blank" class="card-link" onclick="DB.Site.recordClick(${site.id})">
-                        <div class="url-img">${site.icon || '🌐'}</div>
+                        ${window.siteIconHtml ? siteIconHtml(site, 'url-img') : `<div class="url-img">${site.icon || '🌐'}</div>`}
                         <div class="url-info">
                             <div class="url-name">${site.name}</div>
                             <div class="url-desc">${site.desc || ''}</div>

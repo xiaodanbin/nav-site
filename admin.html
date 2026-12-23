@@ -8,23 +8,39 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --primary: #1296db;
-            --bg: #f5f5f5;
-            --card-bg: #fff;
-            --text: #333;
-            --text-secondary: #666;
-            --border: #e5e5e5;
-            --sidebar-bg: #252525;
-            --success: #52c41a;
-            --danger: #ff4d4f;
-            --warning: #faad14;
+            --primary: #4f6ef7;
+            --primary-dark: #3a56d9;
+            --primary-soft: rgba(79, 110, 247, 0.10);
+            --primary-glow: rgba(79, 110, 247, 0.26);
+            --bg: #f4f6fb;
+            --card-bg: #ffffff;
+            --card-soft: #f7f8fc;
+            --text: #1e2436;
+            --text-secondary: #778094;
+            --text-light: #9aa3b5;
+            --border: #e8ecf4;
+            --hover-bg: #f0f3fc;
+            --sidebar-bg: #ffffff;
+            --success: #16a34a;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #4f6ef7;
+            --shadow: 0 1px 2px rgba(24, 39, 75, 0.04), 0 6px 20px rgba(24, 39, 75, 0.05);
+            --shadow-hover: 0 8px 28px rgba(79, 110, 247, 0.14);
+            --radius: 14px;
         }
         .io-black-mode {
-            --bg: #1a1a1a;
-            --card-bg: #2d2d2d;
-            --text: #e0e0e0;
-            --text-secondary: #999;
-            --border: #3a3a3a;
+            --bg: #131722;
+            --card-bg: #1e2434;
+            --card-soft: #252c40;
+            --text: #e6eaf3;
+            --text-secondary: #9aa3b8;
+            --text-light: #78829a;
+            --border: #2c3448;
+            --hover-bg: #273048;
+            --sidebar-bg: #1a1f2e;
+            --primary-soft: rgba(106, 130, 255, 0.16);
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
         }
 
         body {
@@ -155,6 +171,23 @@
         .btn-success { background: var(--success); color: white; }
         .btn-danger { background: var(--danger); color: white; }
         .btn-secondary { background: var(--border); color: var(--text); }
+
+        /* 本地修改同步提示条 */
+        .sync-tip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            background: var(--card-bg);
+            border: 1px solid var(--warning);
+            border-left: 4px solid var(--warning);
+            color: var(--text);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .sync-tip strong { color: var(--warning); }
 
         /* 统计卡片 */
         .stats-grid {
@@ -540,6 +573,221 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* ==================== 视觉深度优化（覆盖层，不动任何 JS 逻辑） ==================== */
+        body { -webkit-font-smoothing: antialiased; font-size: 14px; }
+
+        /* 侧边栏：浅色 + 圆角菜单 + 柔和色阶 */
+        .admin-sidebar {
+            width: 236px;
+            background: var(--sidebar-bg);
+            color: var(--text);
+            border-right: 1px solid var(--border);
+        }
+        .admin-main { margin-left: 236px; padding: 30px 34px; }
+        .admin-logo { padding: 22px 20px; border-bottom: 1px solid var(--border); }
+        .admin-logo-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .admin-logo-text { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; }
+        .admin-menu { padding: 14px 12px; }
+        .admin-menu-section {
+            padding: 14px 12px 6px;
+            color: var(--text-light);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+        .admin-menu-item a {
+            padding: 10px 12px;
+            margin: 2px 0;
+            border-radius: 9px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            border-left: none;
+            gap: 11px;
+        }
+        .admin-menu-item a:hover { background: var(--hover-bg); color: var(--text); }
+        .admin-menu-item.active a {
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 600;
+            border-left-color: transparent;
+        }
+
+        /* 页头 */
+        .admin-header { margin-bottom: 26px; padding-bottom: 20px; }
+        .admin-title h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+        .admin-title p { font-size: 0.88rem; color: var(--text-light); }
+        .admin-actions { display: flex; gap: 10px; }
+
+        /* 按钮：圆角统一 + 主次分明 */
+        .btn {
+            border-radius: 9px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary { box-shadow: 0 3px 10px var(--primary-glow); }
+        .btn-secondary { background: var(--card-soft); border: 1px solid var(--border); color: var(--text); }
+        .btn-secondary:hover { background: var(--hover-bg); }
+        .btn-danger { box-shadow: 0 3px 10px rgba(239, 68, 68, 0.22); }
+
+        /* 同步提示条：温和信息蓝，不喧宾夺主 */
+        .sync-tip {
+            background: var(--primary-soft);
+            border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+            border-left: 4px solid var(--primary);
+            color: var(--text-secondary);
+            border-radius: 10px;
+            font-size: 0.86rem;
+        }
+        .sync-tip strong { color: var(--primary); }
+        .sync-tip code {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 0.82em;
+        }
+
+        /* 统计卡：去彩色渐变块，改 metric 卡 */
+        .stats-grid { gap: 16px; margin-bottom: 28px; }
+        .stat-card {
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 20px 22px;
+            border-radius: var(--radius);
+        }
+        .stat-card-icon {
+            width: 36px; height: 36px;
+            border-radius: 9px;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+        }
+        .stat-card-icon.blue { color: var(--primary); }
+        .stat-card-icon.green { color: var(--success); }
+        .stat-card-icon.orange { color: var(--warning); }
+        .stat-card-icon.red { color: var(--danger); }
+        .stat-card-value { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2px; }
+        .stat-card-label { font-size: 0.8rem; color: var(--text-light); }
+
+        /* 卡片 */
+        .card { border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+        .card-header { padding: 16px 22px; }
+        .card-header h2 { font-size: 1rem; font-weight: 650; }
+        .card-body { padding: 22px; }
+
+        /* 表格：柔和表头 + 吸顶 + 行 hover */
+        th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+        th {
+            background: var(--card-soft);
+            color: var(--text-light);
+            font-size: 0.78rem;
+            font-weight: 650;
+            letter-spacing: 0.03em;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            white-space: nowrap;
+        }
+        /* 操作列与分类列不换行，避免按钮被挤成竖排 */
+        th:last-child, td:last-child { white-space: nowrap; width: 1%; }
+        #sites-tbody td:nth-child(3) { white-space: nowrap; }
+        tbody tr:hover { background: var(--hover-bg); }
+        tbody tr:last-child td { border-bottom: none; }
+        .site-icon-sm {
+            width: 34px; height: 34px;
+            border-radius: 9px;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .site-icon-sm img { width: 100%; height: 100%; object-fit: contain; padding: 3px; border-radius: 8px; }
+        .action-btn { border-radius: 7px; font-weight: 500; padding: 6px 11px; white-space: nowrap; }
+        .action-btn.edit { background: var(--primary-soft); color: var(--primary); }
+        .action-btn.delete { background: rgba(239, 68, 68, 0.12); color: var(--danger); }
+        .action-btn:hover { filter: brightness(0.96); }
+
+        /* 搜索与筛选 */
+        .search-box { gap: 10px; margin-bottom: 18px; }
+        .search-box input, .search-box select {
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-box input:focus, .search-box select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+        .search-box input::placeholder { color: var(--text-light); }
+
+        /* 标签 / 徽章 / 用户卡 */
+        .tag { background: var(--tag-bg); color: var(--primary); border-radius: 5px; font-weight: 500; }
+        .badge-admin { background: rgba(239, 68, 68, 0.12); color: var(--danger); }
+        .badge-user { background: var(--primary-soft); color: var(--primary); }
+        .user-card { background: var(--card-soft); border-radius: 9px; }
+        .user-avatar-sm { background: linear-gradient(135deg, var(--primary), #7c8cff); }
+
+        /* 表单 */
+        .form-group label { font-size: 0.86rem; font-weight: 600; color: var(--text-secondary); }
+        .form-group input, .form-group select, .form-group textarea {
+            border-radius: 9px;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            font-size: 0.92rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+        .icon-picker-toggle { border-radius: 9px; background: var(--card-soft); }
+        .icon-picker-grid { border-radius: 10px; box-shadow: 0 12px 32px rgba(16, 22, 40, 0.18); }
+        .icon-option.selected { border-color: var(--primary); background: var(--primary-soft); }
+        .icon-option:hover { background: var(--hover-bg); }
+        .icon-picker-toggle .icon-placeholder { color: var(--text-light); }
+
+        /* 模态框 */
+        .modal { background: rgba(16, 22, 40, 0.52); backdrop-filter: blur(3px); }
+        .modal-content {
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(16, 22, 40, 0.28);
+            padding: 26px;
+        }
+        .modal-header { padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+        .modal-header h3 { font-size: 1.12rem; font-weight: 650; }
+        .modal-footer { border-top: 1px solid var(--border); }
+
+        /* Toast / 空状态 */
+        .toast { border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 10px 32px rgba(16, 22, 40, 0.18); }
+        .empty-state { color: var(--text-light); padding: 48px; }
+
+        /* 滚动条 */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text-light) 45%, transparent); border-radius: 6px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        @media (max-width: 768px) {
+            .admin-sidebar { width: 236px; }
+            .admin-main { padding: 18px 16px; }
+        }
     </style>
 </head>
 <body>
@@ -661,12 +909,18 @@
                         <p>管理所有收录的网站</p>
                     </div>
                     <div class="admin-actions">
+                        <button class="btn btn-secondary" onclick="exportData()">📥 导出数据</button>
                         <button class="btn btn-primary" onclick="showSiteModal()">+ 添加网站</button>
                     </div>
                 </div>
 
+                <div class="sync-tip">
+                    <span>⚠️</span>
+                    <span>此处添加 / 编辑 / 删除<strong>仅保存在当前浏览器</strong>，不会同步到公开主页。要让线上生效：点右上角「导出数据」→ 把下载的 <code>nav_backup_*.json</code> 放进 <code>nav-site</code> 目录，等待每周一 09:00 自动同步（或让 AI 手动跑一次）。</span>
+                </div>
+
                 <div class="search-box">
-                    <input type="text" id="site-search" placeholder="搜索网站..." onkeyup="filterSites()">
+                    <input type="text" id="site-search" placeholder="搜索网站名称、网址或描述…" onkeyup="filterSites()">
                     <select id="site-category-filter" onchange="filterSites()">
                         <option value="">全部分类</option>
                     </select>
@@ -911,6 +1165,7 @@
     <div class="toast" id="toast"></div>
 
     <script src="js/db.js"></script>
+    <script src="js/site-icons.js"></script>
     <script>
         function checkPermission() {
             if (!DB.User.isLoggedIn()) {
@@ -1046,7 +1301,7 @@
                 const cat = categories.find(c => c.id === site.category);
                 return `
                     <tr>
-                        <td><div class="site-icon-sm">${site.icon || '🌐'}</div></td>
+                        <td>${window.siteIconHtml ? siteIconHtml(site, 'site-icon-sm') : `<div class="site-icon-sm">${site.icon || '🌐'}</div>`}</td>
                         <td>
                             <div style="font-weight: 600;">${site.name}</div>
                             <div style="font-size: 0.8rem; color: var(--text-secondary);">${site.url}</div>
@@ -1080,7 +1335,7 @@
                 const cat = categories.find(c => c.id === site.category);
                 return `
                     <tr>
-                        <td><div class="site-icon-sm">${site.icon || '🌐'}</div></td>
+                        <td>${window.siteIconHtml ? siteIconHtml(site, 'site-icon-sm') : `<div class="site-icon-sm">${site.icon || '🌐'}</div>`}</td>
                         <td>
                             <div style="font-weight: 600;">${site.name}</div>
                             <div style="font-size: 0.8rem; color: var(--text-secondary);">${site.url}</div>
@@ -1223,10 +1478,10 @@
 
             if (id) {
                 DB.Site.update(parseInt(id), data);
-                showToast('网站已更新');
+                showToast('网站已更新（仅本机生效，需导出并同步后才上线）');
             } else {
                 DB.Site.add(data);
-                showToast('网站添加成功');
+                showToast('网站已添加（仅本机生效，需导出并同步后才上线）');
             }
 
             closeModal('siteModal');
