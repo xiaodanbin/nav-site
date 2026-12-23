@@ -1,3 +1,5 @@
 node_modules/
 *.zip
 .git
+nav_backup_*.json
+.DS_Store
